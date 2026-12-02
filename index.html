@@ -1158,7 +1158,7 @@
     if (action === 'edit') openForm('edit', row);
     else if (action === 'copy') openForm('copy', row);
     else if (action === 'history') openHistory(row);
-    else if (action === 'delete') openConfirm('确认删除区域组别「' + row.name + '」？删除后不可恢复。', function () {
+    else if (action === 'delete') openConfirm('删除区域组别「' + row.name + '」后，绑定的全部积分返利任务将恢复为默认投放区域。组别删除后操作无法撤销，请谨慎操作。', function () {
       rows = rows.filter(function (r) { return r.id !== row.id; });
       selectedIds.delete(row.id);
       applyFilters();
