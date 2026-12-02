@@ -265,11 +265,12 @@
   .group-drawer { width: min(1080px, 92vw); }
   .group-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .group-filter {
-    padding: 16px 24px; display: flex; align-items: center; gap: 12px;
+    padding: 16px 24px; display: flex; align-items: flex-end; gap: 12px;
     border-bottom: 1px solid var(--border-light);
   }
   .group-filter .filter-item input { width: 220px; }
-  .group-create-toggle { margin-left: auto; }
+  .group-filter .btn { height: 32px; }
+  .group-create-toggle { margin-left: 0; }
   .create-panel {
     display: none; margin: 16px 24px 0; padding: 16px;
     border: 1px solid var(--border); border-radius: var(--radius); background: #fafcff;
@@ -458,7 +459,7 @@
       </div>
       <div data-page-node-id="no231jQnQvcQvaSAOX7U78" class="config-row">
         <div data-page-node-id="NZvrRXxafHEzsoOLj5NTFB" class="config-label">投放区域</div>
-        <div><button data-page-node-id="iLsARAHIfPpWgmsZpWe8rN" class="link-button" id="openDrawerBtn">选择组别</button><div data-page-node-id="b0IaIw6XWFsOn56CsIRAnF" class="config-hint">选填项，可配置一个可参与本返利任务的区域组别，按省 / 市 / 区三级地区进行投放管理。</div></div>
+        <div><button data-page-node-id="iLsARAHIfPpWgmsZpWe8rN" class="link-button" id="openDrawerBtn">选择区域</button><div data-page-node-id="b0IaIw6XWFsOn56CsIRAnF" class="config-hint">选填项，可配置可参与本返利任务的区域组别。</div></div>
       </div>
     </section>
   </main>
