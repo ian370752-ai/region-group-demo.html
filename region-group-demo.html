@@ -322,7 +322,7 @@
   .timeline-item .t-body b { font-size: 13px; }
   .timeline-item .t-body p { margin: 5px 0 0; color: var(--text-sub); font-size: 12px; }
   .confirm-modal { width: 460px; }
-  .confirm-body { padding: 24px; font-size: 14px; color: var(--text); line-height: 1.8; }
+  .confirm-body { padding: 24px; font-size: 14px; color: var(--text); line-height: 1.8; white-space: pre-line; }
   #toast {
     position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-10px);
     background: #1f2329; color: #fff; padding: 9px 18px; border-radius: 4px;
@@ -1138,7 +1138,7 @@
     }
     if (editingId) {
       openConfirm(
-        '温馨提示：当商家修改 A 组别的包含地区，A 组别绑定的全部任务都会同步发生修改；如果商家仅想要修改某个任务的绑定区域，应先新建 B 组别后进行切换。确认要保存本次修改吗？',
+        '保存后，该区域组别下绑定的所有积分返利任务，其投放区域将同步更新。\n如果只想调整某一个任务的投放区域，建议新建一个区域组别，并将该返利任务改绑到新区域组别。',
         performSave,
         '继续保存'
       );
