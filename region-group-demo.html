@@ -1163,7 +1163,7 @@
       selectedIds.delete(row.id);
       applyFilters();
       toast('删除成功');
-    });
+    }, '仍然删除', '取消删除');
   });
 
   function openHistory(row) {
@@ -1182,9 +1182,10 @@
   $('closeHistoryFootBtn').addEventListener('click', closeHistory);
   $('historyMask').addEventListener('click', closeHistory);
 
-  function openConfirm(text, callback, okText) {
+  function openConfirm(text, callback, okText, cancelText) {
     $('confirmText').textContent = text;
     $('confirmOkBtn').textContent = okText || '确定';
+    $('confirmCancelBtn').textContent = cancelText || '取消';
     confirmCallback = callback;
     $('confirmMask').classList.add('open');
     $('confirmModal').classList.add('open');
