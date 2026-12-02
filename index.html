@@ -147,68 +147,71 @@
   }
   .filter-item { display: flex; flex-direction: column; gap: 6px; }
   .filter-item > label { font-size: 12px; color: var(--text-sub); }
-  .filter-item input, .region-select {
+  .filter-item input {
     height: 32px; border: 1px solid var(--border); border-radius: var(--radius);
     padding: 0 10px; width: 190px; background: var(--white); color: var(--text);
     outline: none; text-align: left;
   }
-  .filter-item input:focus, .region-select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(22,119,255,.08); }
+  .filter-item input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(22,119,255,.08); }
   .filter-item input::placeholder { color: var(--text-placeholder); }
-  .region-select-wrap { position: relative; }
-  .region-select {
-    width: 280px; min-height: 32px; height: auto; padding: 4px 8px;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
-  .region-select .caret { color: var(--text-sub); margin-left: 4px; flex: 0 0 auto; }
-  .region-clear {
-    display: none; width: 16px; height: 16px; border-radius: 50%;
-    background: var(--border-light); color: var(--text-sub);
-    align-items: center; justify-content: center; flex: 0 0 16px; font-size: 12px;
-  }
-  .region-select.has-value .region-clear { display: inline-flex; }
-  .region-select.has-value .caret { display: none; }
-  .region-tags-input { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; overflow: hidden; }
-  .region-placeholder { color: var(--text-placeholder); }
-  .crumb-tag {
-    background: var(--primary-light); color: var(--primary);
-    border-radius: 3px; padding: 1px 5px; font-size: 11px;
-    white-space: nowrap; flex: 0 0 auto;
-  }
-  .crumb-sep { color: var(--text-placeholder); flex: 0 0 auto; }
   .filter-actions { display: flex; gap: 8px; margin-left: auto; }
 
-  /* ---------- 三级级联面板（截图二） ---------- */
-  .region-panel {
-    position: absolute; top: calc(100% + 6px); left: 0;
-    width: 280px; height: 340px; background: var(--white);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    box-shadow: 0 10px 28px rgba(0,0,0,.14);
-    display: none; grid-template-columns: 1fr; z-index: 60; overflow: hidden;
-    transition: width .18s ease;
+  /* ---------- 常驻三级联动多选面板 ---------- */
+  .region-multi {
+    flex: 0 0 auto; border-bottom: 1px solid var(--border); background: var(--white);
+    padding: 12px 24px 10px; position: relative; z-index: 4;
   }
-  .region-panel.open { display: grid; }
-  .region-panel.show-city { width: 560px; grid-template-columns: 1fr 1fr; }
-  .region-panel.show-district { width: 760px; grid-template-columns: repeat(3, 1fr); }
-  #cityCol, #districtCol { display: none; }
-  .region-panel.show-city #cityCol { display: block; }
-  .region-panel.show-district #districtCol { display: block; }
-  .casc-col { overflow-y: auto; border-right: 1px solid var(--border-light); padding: 6px 0 40px; }
-  .casc-col:last-child, .region-panel:not(.show-city) #provinceCol,
-  .region-panel.show-city:not(.show-district) #cityCol { border-right: none; }
-  .casc-item {
-    padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
-    cursor: pointer; white-space: nowrap;
+  .region-multi-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .region-multi-title { display: flex; align-items: baseline; gap: 10px; }
+  .region-filter-label { font-size: 12px; color: var(--text-sub); }
+  .region-multi-sub { font-size: 12px; color: var(--text-placeholder); }
+  .region-multi-tools { display: flex; align-items: center; gap: 14px; }
+  .region-multi-count { font-size: 12px; color: var(--primary); }
+  .multi-cols {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+    height: 180px;
   }
-  .casc-item:hover { background: var(--bg); }
-  .casc-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
-  .casc-item .arrow { color: var(--text-placeholder); }
-  .casc-empty { padding: 16px; color: var(--text-placeholder); text-align: center; }
-  .casc-foot {
-    position: absolute; bottom: 0; left: 0; right: 0; height: 34px;
-    background: var(--white); border-top: 1px solid var(--border-light);
-    display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+  .multi-col { overflow-y: auto; border-right: 1px solid var(--border-light); padding: 4px 0; }
+  .multi-col:last-child { border-right: none; }
+  .multi-col-head {
+    position: sticky; top: 0; z-index: 2; background: var(--bg);
+    font-size: 12px; color: var(--text-sub); font-weight: 600;
+    padding: 7px 12px; border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between;
   }
-  .btn-xs { height: 24px; padding: 0 12px; font-size: 12px; }
+  .multi-item {
+    display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+    cursor: pointer; user-select: none;
+  }
+  .multi-item:hover { background: var(--bg); }
+  .multi-item .multi-cb { width: 14px; height: 14px; margin: 0; flex: 0 0 14px; accent-color: var(--primary); cursor: pointer; }
+  .multi-item .multi-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .multi-item .multi-arrow { color: var(--text-placeholder); flex: 0 0 auto; }
+  .multi-item .multi-arrow.expanded { transform: rotate(90deg); }
+  .multi-item.is-active { color: var(--primary); }
+  .multi-item.is-active .multi-name { font-weight: 600; }
+  .multi-empty { padding: 24px 12px; text-align: center; color: var(--text-placeholder); font-size: 12px; }
+  .region-preview {
+    display: flex; align-items: flex-start; gap: 10px; margin-top: 8px;
+    padding: 8px 10px; background: var(--bg); border-radius: var(--radius);
+  }
+  .region-preview-label { font-size: 12px; color: var(--text-sub); flex: 0 0 auto; line-height: 22px; }
+  .region-preview-list { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; max-height: 76px; overflow-y: auto; }
+  .preview-tag {
+    display: inline-flex; align-items: center; gap: 4px; background: var(--white);
+    border: 1px solid var(--border); color: var(--text); border-radius: 3px;
+    padding: 2px 6px; font-size: 11px; line-height: 16px;
+  }
+  .preview-tag .preview-x { color: var(--text-placeholder); cursor: pointer; font-size: 13px; line-height: 1; }
+  .preview-tag .preview-x:hover { color: var(--danger); }
+  .preview-empty { color: var(--text-placeholder); font-size: 12px; line-height: 22px; }
+  .region-multi-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 8px; gap: 12px;
+  }
+  .region-multi-tip { font-size: 12px; color: var(--text-placeholder); }
+  .region-multi-actions { display: flex; gap: 8px; flex: 0 0 auto; }
 
   /* ---------- 表格 ---------- */
   .table-area { flex: 1; min-height: 0; overflow: auto; padding: 0 24px; }
@@ -403,7 +406,7 @@
 <div data-page-node-id="kTL6pT5yMSY8PpFPPT9Mhq" class="mask" id="drawerMask"></div>
 <aside data-page-node-id="zwFHErBNsYF7hW8fZMCuQq" class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="投放区域配置">
   <div data-page-node-id="BRuSnrQ5GinNIIAwXnhqpN" class="drawer-header">
-    <div data-page-node-id="T0roOQEbh0nOKoHwlN9Vrt"><h2 data-page-node-id="NotJ57Erl3NeN14zaWw2Tb">投放区域</h2><p data-page-node-id="CBejZUPDVgqGpnI6JzASCZ">管理区域组别及其包含地区，支持精确 / 模糊 / 地区组合筛选</p></div>
+    <div data-page-node-id="T0roOQEbh0nOKoHwlN9Vrt"><h2 data-page-node-id="NotJ57Erl3NeN14zaWw2Tb">投放区域</h2><p data-page-node-id="CBejZUPDVgqGpnI6JzASCZ">管理区域组别及其包含地区，支持省 / 市 / 区三级联动多选筛选</p></div>
     <button data-page-node-id="x14HW8DsH4UGHsYWnRFlDJ" class="close-x" id="closeDrawerBtn" aria-label="关闭抽屉">×</button>
   </div>
   <div data-page-node-id="ziD41BGwhGV7KaTvrkB3xH" class="drawer-body">
@@ -416,24 +419,40 @@
         <label data-page-node-id="Bg35Jmig5ipELB0DVJvfvH" for="filterName">区域组别名称（模糊匹配）</label>
         <input data-page-node-id="E4ggFCXqyDni1RLCfTmPfP" id="filterName" placeholder="请输入名称关键词" autocomplete="off">
       </div>
-      <div data-page-node-id="ghEYb3U59RulAhsIwVOD9B" class="filter-item region-filter">
-        <label data-page-node-id="ZdUvjZ6RGlgWlyHlZtLEcb">包含地区</label>
-        <div data-page-node-id="mRRVyDrGPbbWDfdbETu1vo" class="region-select-wrap">
-          <div data-page-node-id="KUmMHtvxnNBSC5kCE6TmO9" class="region-select" id="regionSelectBtn" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
-            <span data-page-node-id="edjbzYybfugcJIbBdkXMWe" class="region-tags-input" id="regionTags"><span class="region-placeholder">请选择包含地区</span></span><span class="region-clear" id="regionClearTagBtn" title="清空地区" aria-label="清空地区">×</span><span data-page-node-id="6HgPcU0Fpz6TNsBUK7mAD1" class="caret">▾</span>
-          </div>
-          <div data-page-node-id="klkNOZ3PCbkks5Ocq4DnQb" class="region-panel" id="regionPanel" role="listbox" aria-label="省市区三级联动">
-            <div data-page-node-id="Sq3ZlsrNbYLEkSGEJfDtFj" class="casc-col" id="provinceCol"></div>
-            <div data-page-node-id="4RTaq1VU5cwLEkwIWjOVIn" class="casc-col" id="cityCol"></div>
-            <div data-page-node-id="H5DyVpBzDg5GcTBbJv7qs7" class="casc-col" id="districtCol"></div>
-            <div data-page-node-id="E6o4xH5NzbEbtjYzyZ8as4" class="casc-foot"><button data-page-node-id="qlsQgG4tRs6CmrN0007CDv" class="btn-text" id="clearRegionBtn">清空地区</button><button data-page-node-id="q2commitRegion" class="btn btn-primary btn-xs" id="confirmRegionBtn">确定</button></div>
-          </div>
-        </div>
-      </div>
       <div data-page-node-id="jIAMzFswyQNzvmGAokvB5B" class="filter-actions">
         <button data-page-node-id="wSLB2hEVY4UX4eIEYhhm7r" class="btn btn-primary" id="searchBtn">搜索</button>
         <button data-page-node-id="huDlP5KcopvzHCRb4Cqe3U" class="btn" id="exportBtn">导出</button>
         <button data-page-node-id="QjloLD3GsV3wVcy2R6z23S" class="btn" id="addBtn">新增</button>
+      </div>
+    </div>
+
+    <!-- 常驻三级联动多选面板 -->
+    <div class="region-multi" id="regionMulti">
+      <div class="region-multi-head">
+        <div class="region-multi-title">
+          <span class="region-filter-label">包含地区</span>
+          <span class="region-multi-sub">可直接勾选省 / 市 / 区，支持多选</span>
+        </div>
+        <div class="region-multi-tools">
+          <button class="btn-text" id="multiClearBtn">清空选择</button>
+          <span class="region-multi-count" id="multiSelectedCount">已选 0 个地区</span>
+        </div>
+      </div>
+      <div class="multi-cols">
+        <div class="multi-col" id="multiProvinceCol"></div>
+        <div class="multi-col" id="multiCityCol"></div>
+        <div class="multi-col" id="multiDistrictCol"></div>
+      </div>
+      <div class="region-preview">
+        <span class="region-preview-label">已选地区预览</span>
+        <div class="region-preview-list" id="multiPreview"><span class="preview-empty">暂未选择地区</span></div>
+      </div>
+      <div class="region-multi-foot">
+        <span class="region-multi-tip">勾选父级将自动选中其下全部地区；点击地区名称可展开下级</span>
+        <div class="region-multi-actions">
+          <button class="btn" id="multiCancelBtn">取消</button>
+          <button class="btn btn-primary" id="multiSaveBtn">确认保存</button>
+        </div>
       </div>
     </div>
 
@@ -590,9 +609,6 @@
   var currentPage = 1;
   var pageSize = 10;
   var selectedIds = new Set();
-  var currentPath = { province: '', city: '', district: '' };
-  var panelState = { province: '', city: '', district: '' };
-  var panelTouched = false;
   var checkedRegions = new Set();
   var editingId = null;
   var confirmCallback = null;
@@ -651,8 +667,6 @@
   function closeDrawer() {
     $('drawer').classList.remove('open');
     $('drawerMask').classList.remove('open');
-    $('regionPanel').classList.remove('open');
-    $('regionSelectBtn').setAttribute('aria-expanded', 'false');
   }
   $('openDrawerBtn').addEventListener('click', openDrawer);
   $('closeDrawerBtn').addEventListener('click', closeDrawer);
@@ -670,8 +684,6 @@
     if ($('confirmModal').classList.contains('open')) { closeConfirm(); return; }
     if ($('formModal').classList.contains('open')) { closeForm(); return; }
     if ($('historyModal').classList.contains('open')) { closeHistory(); return; }
-    // 级联面板打开时 ESC 不做任何事：收起只由「确定」或点击面板外触发
-    if ($('regionPanel').classList.contains('open')) return;
     if ($('drawer').classList.contains('open')) closeDrawer();
   });
 
@@ -682,11 +694,9 @@
     filteredRows = rows.filter(function (row) {
       if (idVal && row.id !== idVal) return false;
       if (nameVal && row.name.toLowerCase().indexOf(nameVal) === -1) return false;
-      if (currentPath.province) {
+      if (committedPaths.size > 0) {
         var matched = row.regions.some(function (r) {
-          return r.province === currentPath.province &&
-            (!currentPath.city || r.city === currentPath.city) &&
-            (!currentPath.district || r.district === currentPath.district);
+          return committedPaths.has(r.province + '/' + r.city + '/' + r.district);
         });
         if (!matched) return false;
       }
@@ -814,144 +824,133 @@
   $('filterId').addEventListener('keydown', function (e) { if (e.key === 'Enter') applyFilters(); });
   $('filterName').addEventListener('keydown', function (e) { if (e.key === 'Enter') applyFilters(); });
 
-  /* ---------------- 三级级联（截图二） ---------------- */
-  function setPanelLevel() {
-    var panel = $('regionPanel');
-    panel.classList.toggle('show-city', !!panelState.province);
-    panel.classList.toggle('show-district', !!panelState.city);
+  /* ---------------- 常驻三级联动多选面板 ---------------- */
+  var multiFocus = { province: '', city: '' };      // 当前展开到第几级（导航用，不影响勾选）
+  var multiDraft = new Set();                       // 面板当前勾选的叶子路径（草稿）
+  var committedPaths = new Set();                   // 已确认保存、用于筛选的叶子路径
+
+  function leavesOfProvince(p) {
+    var out = [];
+    p.children.forEach(function (c) { c.children.forEach(function (d) { out.push(p.name + '/' + c.name + '/' + d.name); }); });
+    return out;
   }
-  function renderCascader() {
-    var p = getProvince(panelState.province);
-    $('provinceCol').innerHTML = REGION_DATA.map(function (item) {
-      return '<div class="casc-item ' + (item.name === panelState.province ? 'active' : '') + '" data-level="province" data-name="' + esc(item.name) + '">' + esc(item.name) + '<span class="arrow">›</span></div>';
-    }).join('');
-    var c = p ? getCity(p.name, panelState.city) : null;
-    $('cityCol').innerHTML = p ? p.children.map(function (item) {
-      return '<div class="casc-item ' + (item.name === panelState.city ? 'active' : '') + '" data-level="city" data-name="' + esc(item.name) + '">' + esc(item.name) + '<span class="arrow">›</span></div>';
-    }).join('') : '';
-    $('districtCol').innerHTML = c ? c.children.map(function (item) {
-      return '<div class="casc-item ' + (item.name === panelState.district ? 'active' : '') + '" data-level="district" data-name="' + esc(item.name) + '">' + esc(item.name) + '</div>';
-    }).join('') : '';
-    setPanelLevel();
-    if ($('regionPanel').classList.contains('open')) {
-      ['provinceCol', 'cityCol', 'districtCol'].forEach(function (id) {
-        var active = $(id).querySelector('.casc-item.active');
-        if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
+  function leavesOfCity(p, c) {
+    return c.children.map(function (d) { return p.name + '/' + c.name + '/' + d.name; });
+  }
+  function leavesOfNode(level, name) {
+    if (level === 'province') {
+      var p = getProvince(name);
+      return p ? leavesOfProvince(p) : [];
+    }
+    if (level === 'city') {
+      var p2 = getProvince(multiFocus.province);
+      var c = p2 ? getCity(p2.name, name) : null;
+      return c ? leavesOfCity(p2, c) : [];
+    }
+    return [multiFocus.province + '/' + multiFocus.city + '/' + name];
+  }
+  function setLeaves(leaves, checked) {
+    leaves.forEach(function (path) { if (checked) multiDraft.add(path); else multiDraft.delete(path); });
+  }
+  function checkState(leaves) {
+    if (!leaves.length) return '';
+    var n = leaves.filter(function (path) { return multiDraft.has(path); }).length;
+    if (n === 0) return '';
+    return n === leaves.length ? 'checked' : 'indeterminate';
+  }
+  function itemHtml(level, name, active) {
+    return '<div class="multi-item ' + (active ? 'is-active' : '') + '" data-level="' + level + '" data-name="' + esc(name) + '">' +
+      '<input type="checkbox" class="multi-cb" data-level="' + level + '" data-name="' + esc(name) + '">' +
+      '<span class="multi-name">' + esc(name) + '</span>' +
+      (level !== 'district' ? '<span class="multi-arrow">›</span>' : '') + '</div>';
+  }
+  function renderMulti() {
+    var p = getProvince(multiFocus.province);
+    var c = p ? getCity(p.name, multiFocus.city) : null;
+    $('multiProvinceCol').innerHTML =
+      '<div class="multi-col-head"><label><input type="checkbox" class="multi-head-cb" data-col="province">省份</label></div>' +
+      REGION_DATA.map(function (item) { return itemHtml('province', item.name, item.name === multiFocus.province); }).join('');
+    $('multiCityCol').innerHTML = p
+      ? '<div class="multi-col-head"><label><input type="checkbox" class="multi-head-cb" data-col="city">' + esc(p.name) + ' · 城市</label></div>' +
+        p.children.map(function (item) { return itemHtml('city', item.name, item.name === multiFocus.city); }).join('')
+      : '<div class="multi-col-head">城市</div><div class="multi-empty">请先选择省份</div>';
+    $('multiDistrictCol').innerHTML = c
+      ? '<div class="multi-col-head"><label><input type="checkbox" class="multi-head-cb" data-col="district">' + esc(c.name) + ' · 区县</label></div>' +
+        c.children.map(function (item) { return itemHtml('district', item.name, false); }).join('')
+      : '<div class="multi-col-head">区县</div><div class="multi-empty">请先选择城市</div>';
+    // 同步复选框勾选 / 半选状态
+    $('regionMulti').querySelectorAll('.multi-cb').forEach(function (cb) {
+      var st = checkState(leavesOfNode(cb.getAttribute('data-level'), cb.getAttribute('data-name')));
+      cb.checked = st === 'checked';
+      cb.indeterminate = st === 'indeterminate';
+    });
+    ['province', 'city', 'district'].forEach(function (col) {
+      var head = $('regionMulti').querySelector('.multi-head-cb[data-col="' + col + '"]');
+      if (!head) return;
+      var leaves = col === 'province' ? allLeafPaths() : col === 'city' ? (p ? leavesOfProvince(p) : []) : (c ? leavesOfCity(p, c) : []);
+      var st = checkState(leaves);
+      head.checked = st === 'checked';
+      head.indeterminate = st === 'indeterminate';
+    });
+    renderMultiPreview();
+  }
+  function renderMultiPreview() {
+    var box = $('multiPreview');
+    box.innerHTML = '';
+    if (multiDraft.size === 0) {
+      box.innerHTML = '<span class="preview-empty">暂未选择地区</span>';
+    } else {
+      Array.from(multiDraft).sort().forEach(function (path) {
+        var tag = document.createElement('span');
+        tag.className = 'preview-tag';
+        tag.appendChild(document.createTextNode(path.split('/').join(' / ')));
+        var x = document.createElement('span');
+        x.className = 'preview-x'; x.textContent = '×'; x.title = '移除该地区';
+        x.setAttribute('data-remove', path);
+        tag.appendChild(x);
+        box.appendChild(tag);
       });
     }
+    $('multiSelectedCount').textContent = '已选 ' + multiDraft.size + ' 个地区';
   }
-  function updateRegionDisplay() {
-    var box = $('regionTags');
-    var parts = [currentPath.province, currentPath.city, currentPath.district].filter(Boolean);
-    $('regionSelectBtn').classList.toggle('has-value', parts.length > 0);
-    box.innerHTML = '';
-    if (parts.length === 0) {
-      var ph = document.createElement('span');
-      ph.className = 'region-placeholder';
-      ph.textContent = '请选择包含地区';
-      box.appendChild(ph);
+  $('regionMulti').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.classList.contains('multi-head-cb')) {
+      var col = t.getAttribute('data-col');
+      var p = getProvince(multiFocus.province);
+      var c = p ? getCity(p.name, multiFocus.city) : null;
+      var leaves = col === 'province' ? allLeafPaths() : col === 'city' ? (p ? leavesOfProvince(p) : []) : (c ? leavesOfCity(p, c) : []);
+      setLeaves(leaves, t.checked);
+      renderMulti();
       return;
     }
-    parts.forEach(function (text, index) {
-      if (index > 0) {
-        var sep = document.createElement('span');
-        sep.className = 'crumb-sep';
-        sep.textContent = '›';
-        box.appendChild(sep);
-      }
-      var tag = document.createElement('span');
-      tag.className = 'crumb-tag';
-      tag.textContent = text;
-      box.appendChild(tag);
-    });
-  }
-  function clearRegionSelection() {
-    currentPath = { province: '', city: '', district: '' };
-    panelState = { province: '', city: '', district: '' };
-    panelTouched = false;
-    updateRegionDisplay();
-    renderCascader();
-  }
-  function closeRegionPanel() {
-    $('regionPanel').classList.remove('open');
-    $('regionSelectBtn').setAttribute('aria-expanded', 'false');
-  }
-  function commitPanelPath() {
-    currentPath = { province: panelState.province, city: panelState.city || '', district: panelState.district || '' };
-    updateRegionDisplay();
-    panelTouched = false;
-  }
-  $('regionSelectBtn').addEventListener('click', function (e) {
-    e.stopPropagation();
-    var panel = $('regionPanel');
-    var willOpen = !panel.classList.contains('open');
-    panel.classList.toggle('open', willOpen);
-    $('regionSelectBtn').setAttribute('aria-expanded', String(willOpen));
-    if (willOpen) {
-      panelState = { province: currentPath.province, city: currentPath.city, district: currentPath.district };
-      panelTouched = false;
-      renderCascader();
+    if (t.classList.contains('multi-cb')) {
+      setLeaves(leavesOfNode(t.getAttribute('data-level'), t.getAttribute('data-name')), t.checked);
+      renderMulti();
     }
   });
-  $('regionClearTagBtn').addEventListener('click', function (e) {
-    e.stopPropagation();
-    clearRegionSelection();
-  });
-  $('regionPanel').addEventListener('click', function (e) {
-    // 点击省/市会重绘列表，原节点被移除；必须阻止冒泡，否则 document 的"点击外部"逻辑会误判并收起面板
-    e.stopPropagation();
-    var item = e.target.closest('.casc-item');
+  $('regionMulti').addEventListener('click', function (e) {
+    var x = e.target.closest('.preview-x');
+    if (x) { multiDraft.delete(x.getAttribute('data-remove')); renderMulti(); return; }
+    if (e.target.matches('input[type="checkbox"]')) return;
+    var item = e.target.closest('.multi-item');
     if (!item) return;
     var level = item.getAttribute('data-level');
     var name = item.getAttribute('data-name');
-    if (level === 'province') {
-      // 选择省份后才展开二级城市，不直接写入筛选值
-      panelState.province = name;
-      panelState.city = '';
-      panelState.district = '';
-      panelTouched = true;
-      renderCascader();
-      return;
+    if (level === 'province') { multiFocus.province = name; multiFocus.city = ''; }
+    else if (level === 'city') { multiFocus.city = name; }
+    else {
+      var path = multiFocus.province + '/' + multiFocus.city + '/' + name;
+      if (multiDraft.has(path)) multiDraft.delete(path); else multiDraft.add(path);
     }
-    if (level === 'city') {
-      // 选择城市后才展开三级区县，不直接写入筛选值
-      panelState.city = name;
-      panelState.district = '';
-      panelTouched = true;
-      renderCascader();
-      return;
-    }
-    // 区县为可切换选择：再次点击同一区县 = 取消三级，面包屑回退到「省 › 市」
-    if (panelState.district === name) {
-      panelState.district = '';
-      currentPath = { province: panelState.province, city: panelState.city, district: '' };
-      panelTouched = true;
-      renderCascader();
-      updateRegionDisplay();
-      return;
-    }
-    // 首次点击区县：选中并高亮，面板保持展开；只有「确定」或点击面板外才收起
-    currentPath = { province: panelState.province, city: panelState.city, district: name };
-    panelState.district = name;
-    panelTouched = true;
-    renderCascader();
-    updateRegionDisplay();
+    renderMulti();
   });
-  $('confirmRegionBtn').addEventListener('click', function (e) {
-    e.stopPropagation();
-    commitPanelPath();
-    closeRegionPanel();
-  });
-  $('clearRegionBtn').addEventListener('click', function (e) {
-    e.stopPropagation();
-    clearRegionSelection();
-    // 清空属于面板内操作，面板保持展开，重新回到仅一级省份的状态
-  });
-  document.addEventListener('click', function (e) {
-    if ($('regionPanel').classList.contains('open') && !e.target.closest('.region-select-wrap')) {
-      if (panelTouched) commitPanelPath();
-      closeRegionPanel();
-    }
+  $('multiClearBtn').addEventListener('click', function () { multiDraft = new Set(); renderMulti(); });
+  $('multiCancelBtn').addEventListener('click', function () { multiDraft = new Set(committedPaths); renderMulti(); toast('已取消本次修改'); });
+  $('multiSaveBtn').addEventListener('click', function () {
+    committedPaths = new Set(multiDraft);
+    applyFilters();
+    toast('地区筛选已保存');
   });
 
   /* ---------------- 导出 ---------------- */
@@ -1204,7 +1203,7 @@
 
   /* ---------------- 初始化 ---------------- */
   buildTree();
-  renderCascader();
+  renderMulti();
   renderTable();
 })();
 </script>
