@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html data-page-node-id="IuyCWUsIxkPLWAOr4SGaqz" lang="zh-CN"><head data-page-node-id="SYABkarNpsBC6E8fKZbOSQ">
+<meta data-page-node-id="pJPP21XSH9dc8Xx9oYbsZy" charset="UTF-8">
+<meta data-page-node-id="2F3ImkeELpVEFvi0tEOMWY" name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-page-node-id="yPdJwgxkKNNPsiDbykMEXD" data-pnid-children="R8alEYHXwhpse8auIsMKBn">药店配置 - 投放区域 Demo</title>
+<style data-page-node-id="kgsoC14JCWpiHOAzeUeSfa" data-pnid-children="Zjde0Bw1KLybFjZnAFDvQ6">
+  :root {
+    --primary: #1677ff;
+    --primary-hover: #4096ff;
+    --primary-light: #e6f4ff;
+    --bg: #f5f7fa;
+    --white: #ffffff;
+    --border: #e5e6eb;
+    --border-light: #f0f1f3;
+    --text: #1f2329;
+    --text-sub: #646a73;
+    --text-placeholder: #a8abb2;
+    --danger: #f53f3f;
+    --radius: 4px;
+    --topbar-h: 48px;
+    --sidebar-w: 196px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea { font-family: inherit; font-size: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--primary); text-decoration: none; }
+
+  /* ---------- 后台框架（模拟截图一） ---------- */
+  .topbar {
+    height: var(--topbar-h);
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 210px; }
+  .brand-logo {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: linear-gradient(135deg, #ffc53d, #fa8c16);
+    color: #fff; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-name { font-weight: 700; font-size: 15px; line-height: 1.1; }
+  .brand-sub { font-size: 10px; color: var(--text-sub); margin-top: 2px; }
+  .top-search {
+    width: 178px; height: 28px; border: 1px solid var(--primary);
+    border-radius: 3px; padding: 0 10px; color: var(--text-placeholder);
+    background: #fafcff; display: flex; align-items: center;
+  }
+  .top-links { margin-left: auto; display: flex; align-items: center; gap: 18px; color: var(--text-sub); font-size: 12px; }
+  .top-links .user { color: var(--text); }
+
+  .layout { display: flex; min-height: calc(100vh - var(--topbar-h)); }
+  .sidebar {
+    width: var(--sidebar-w); flex: 0 0 var(--sidebar-w);
+    background: var(--white); border-right: 1px solid var(--border);
+    display: flex;
+  }
+  .side-main { width: 62px; border-right: 1px solid var(--border-light); padding-top: 8px; }
+  .side-main div { padding: 11px 0; text-align: center; color: var(--text-sub); font-size: 12px; }
+  .side-main div.active { color: var(--primary); background: var(--primary-light); font-weight: 600; }
+  .side-sub { flex: 1; padding: 10px 0; }
+  .side-sub .group-title { padding: 8px 16px; color: var(--text); font-weight: 600; }
+  .side-sub .group-title::before { content: "·"; color: var(--danger); margin-right: 6px; font-weight: 700; }
+  .side-sub .item { padding: 8px 16px 8px 26px; color: var(--text-sub); }
+  .side-sub .item.active { color: var(--primary); background: var(--primary-light); }
+
+  .content { flex: 1; min-width: 0; padding: 0 18px 30px; }
+  .tabs {
+    height: 40px; display: flex; align-items: center; gap: 4px;
+    border-bottom: 1px solid var(--border); background: var(--bg);
+  }
+  .tab { padding: 0 14px; height: 40px; display: flex; align-items: center; color: var(--text-sub); }
+  .tab.active { background: var(--primary-light); color: var(--primary); border-bottom: 2px solid var(--primary); }
+  .tab .close { margin-left: 8px; color: var(--text-placeholder); }
+  .card { background: var(--white); border-radius: 6px; margin-top: 16px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(0,0,0,.03); }
+  .card h3 { margin: 0 0 20px; font-size: 14px; }
+  .config-row { display: flex; align-items: flex-start; padding: 10px 0 14px 84px; }
+  .config-label { width: 84px; margin-left: -84px; padding-top: 4px; color: var(--text-sub); text-align: right; padding-right: 12px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+  .checks label { display: inline-flex; align-items: center; gap: 4px; }
+  .link-button {
+    border: 1px solid var(--primary); background: var(--white); color: var(--primary);
+    padding: 4px 12px; border-radius: var(--radius); font-size: 12px;
+  }
+  .link-button:hover { background: var(--primary-light); }
+  .config-hint { color: var(--text-placeholder); font-size: 11px; margin-top: 6px; }
+  /* ---------- 按钮 ---------- */
+  .btn {
+    height: 32px; padding: 0 15px; border-radius: var(--radius);
+    border: 1px solid var(--border); background: var(--white); color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+  .btn-text { border: none; background: none; color: var(--primary); padding: 2px 4px; }
+  .btn-text:hover { text-decoration: underline; }
+  .btn-text.danger { color: var(--danger); }
+
+  /* ---------- 遮罩 / 抽屉 ---------- */
+  .mask {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, .38);
+    opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility .22s;
+    z-index: 100;
+  }
+  .mask.open { opacity: 1; visibility: visible; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(1380px, 96vw); background: var(--white);
+    box-shadow: -6px 0 24px rgba(0,0,0,.12);
+    transform: translateX(101%); transition: transform .25s ease;
+    z-index: 101; display: flex; flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-header {
+    height: 62px; flex: 0 0 62px; padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .drawer-header h2 { margin: 0; font-size: 17px; }
+  .drawer-header p { margin: 4px 0 0; font-size: 12px; color: var(--text-sub); }
+  .close-x {
+    border: none; background: none; font-size: 22px; color: var(--text-sub);
+    width: 32px; height: 32px; line-height: 1; border-radius: 4px;
+  }
+  .close-x:hover { background: var(--bg); color: var(--text); }
+  .drawer-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .filter-bar {
+    padding: 16px 24px; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px;
+    border-bottom: 1px solid var(--border-light); position: relative; z-index: 5;
+  }
+  .filter-item { display: flex; flex-direction: column; gap: 6px; }
+  .filter-item > label { font-size: 12px; color: var(--text-sub); }
+  .filter-item input, .region-select {
+    height: 32px; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 0 10px; width: 190px; background: var(--white); color: var(--text);
+    outline: none; text-align: left;
+  }
+  .filter-item input:focus, .region-select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(22,119,255,.08); }
+  .filter-item input::placeholder { color: var(--text-placeholder); }
+  .region-select-wrap { position: relative; }
+  .region-select {
+    width: 280px; min-height: 32px; height: auto; padding: 4px 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .region-select .caret { color: var(--text-sub); margin-left: 4px; flex: 0 0 auto; }
+  .region-clear {
+    display: none; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--border-light); color: var(--text-sub);
+    align-items: center; justify-content: center; flex: 0 0 16px; font-size: 12px;
+  }
+  .region-select.has-value .region-clear { display: inline-flex; }
+  .region-select.has-value .caret { display: none; }
+  .region-tags-input { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; overflow: hidden; }
+  .region-placeholder { color: var(--text-placeholder); }
+  .crumb-tag {
+    background: var(--primary-light); color: var(--primary);
+    border-radius: 3px; padding: 1px 5px; font-size: 11px;
+    white-space: nowrap; flex: 0 0 auto;
+  }
+  .crumb-sep { color: var(--text-placeholder); flex: 0 0 auto; }
+  .filter-actions { display: flex; gap: 8px; margin-left: auto; }
+
+  /* ---------- 三级级联面板（截图二） ---------- */
+  .region-panel {
+    position: absolute; top: calc(100% + 6px); left: 0;
+    width: 280px; height: 340px; background: var(--white);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: 0 10px 28px rgba(0,0,0,.14);
+    display: none; grid-template-columns: 1fr; z-index: 60; overflow: hidden;
+    transition: width .18s ease;
+  }
+  .region-panel.open { display: grid; }
+  .region-panel.show-city { width: 560px; grid-template-columns: 1fr 1fr; }
+  .region-panel.show-district { width: 760px; grid-template-columns: repeat(3, 1fr); }
+  #cityCol, #districtCol { display: none; }
+  .region-panel.show-city #cityCol { display: block; }
+  .region-panel.show-district #districtCol { display: block; }
+  .casc-col { overflow-y: auto; border-right: 1px solid var(--border-light); padding: 6px 0 40px; }
+  .casc-col:last-child, .region-panel:not(.show-city) #provinceCol,
+  .region-panel.show-city:not(.show-district) #cityCol { border-right: none; }
+  .casc-item {
+    padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; white-space: nowrap;
+  }
+  .casc-item:hover { background: var(--bg); }
+  .casc-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+  .casc-item .arrow { color: var(--text-placeholder); }
+  .casc-empty { padding: 16px; color: var(--text-placeholder); text-align: center; }
+  .casc-foot {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 34px;
+    background: var(--white); border-top: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+  }
+  .btn-xs { height: 24px; padding: 0 12px; font-size: 12px; }
+
+  /* ---------- 表格 ---------- */
+  .table-area { flex: 1; min-height: 0; overflow: auto; padding: 0 24px; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  #selectAllRows { width: 14px; height: 14px; margin: 0; vertical-align: middle; accent-color: var(--primary); }
+  th, td {
+    padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border-light);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  th { background: #f7f8fa; color: var(--text-sub); font-weight: 600; font-size: 12px; position: sticky; top: 0; z-index: 1; }
+  tbody tr:hover { background: #fafcff; }
+  .cell-select { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .cell-select input { flex: 0 0 auto; }
+  .ops { display: flex; gap: 4px; flex-wrap: wrap; }
+  .empty-row td { text-align: center; color: var(--text-placeholder); padding: 48px 0; }
+  .btn:disabled {
+    background: #f5f5f5; border-color: var(--border); color: #bfbfbf; cursor: not-allowed;
+  }
+  .btn:disabled:hover { background: #f5f5f5; border-color: var(--border); color: #bfbfbf; }
+  .pagination-bar {
+    flex: 0 0 52px; display: flex; align-items: center; gap: 16px;
+    padding: 0 24px; border-top: 1px solid var(--border-light); background: var(--white);
+  }
+  .pagination-total { color: var(--text-sub); font-size: 12px; }
+  .pagination-total b { color: var(--text); }
+  .pagination-controls { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .page-numbers { display: flex; gap: 6px; }
+  .page-btn, .page-num {
+    min-width: 30px; height: 28px; padding: 0 6px;
+    border: 1px solid #d9d9d9; border-radius: var(--radius);
+    background: var(--white); color: var(--text); font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .page-btn:hover:not(:disabled), .page-num:hover { border-color: var(--primary); color: var(--primary); }
+  .page-btn:disabled { background: #fafafa; color: #c0c4cc; cursor: not-allowed; }
+  .page-num.active { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+  .page-size {
+    height: 28px; border: 1px solid #d9d9d9; border-radius: var(--radius);
+    background: var(--white); color: var(--text); padding: 0 6px; font-size: 12px;
+  }
+  .drawer-footer {
+    flex: 0 0 56px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; color: var(--text-sub); background: var(--white);
+  }
+  .footer-hint b { color: var(--primary); }
+  .footer-actions { display: flex; gap: 10px; }
+
+  /* ---------- 弹窗（截图三） ---------- */
+  .modal-mask { z-index: 110; }
+  .modal {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%) scale(.98);
+    width: min(860px, 94vw); max-height: 88vh; background: var(--white);
+    border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,.2);
+    z-index: 111; display: none; flex-direction: column;
+    opacity: 0; transition: opacity .18s, transform .18s;
+  }
+  .modal.open { display: flex; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .modal-header { padding: 18px 24px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+  .modal-header h3 { margin: 0; font-size: 15px; }
+  .modal-body { padding: 20px 24px; overflow-y: auto; }
+  .modal-footer { padding: 12px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: var(--white); }
+  .form-row { display: flex; margin-bottom: 18px; }
+  .form-label { width: 82px; flex: 0 0 82px; padding-top: 7px; color: var(--text); }
+  .form-label.required::before { content: "*"; color: var(--danger); margin-right: 4px; }
+  .form-control { flex: 1; min-width: 0; overflow: hidden; }
+  .form-control input:not([type="checkbox"]), .form-control textarea {
+    width: 100%; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 7px 10px; outline: none; color: var(--text); background: var(--white);
+  }
+  .form-control input:not([type="checkbox"]):focus, .form-control textarea:focus {
+    border-color: var(--primary); box-shadow: 0 0 0 2px rgba(22,119,255,.08);
+  }
+  .form-control textarea { height: 86px; resize: vertical; }
+  .form-control input:not([type="checkbox"])::placeholder, .form-control textarea::placeholder {
+    color: var(--text-placeholder);
+  }
+  .form-control input[type="checkbox"] {
+    width: 14px; height: 14px; padding: 0; margin: 0;
+    flex: 0 0 14px; accent-color: var(--primary); box-sizing: border-box;
+  }
+  .tree-toolbar label { display: inline-flex; align-items: center; gap: 6px; }
+  .field-error { color: var(--danger); font-size: 11px; margin-top: 4px; display: none; }
+  .field-error.show { display: block; }
+  .tree-toolbar { margin-bottom: 8px; }
+  .region-tree {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    height: 260px; overflow-y: auto; overflow-x: hidden;
+    padding: 8px 12px; box-sizing: border-box;
+  }
+  .tree-row { display: flex; align-items: center; gap: 6px; padding: 4px 0; min-width: 0; }
+  .tree-caret {
+    border: none; background: none; width: 16px; height: 16px; padding: 0;
+    color: var(--text-sub); font-size: 10px; transition: transform .15s;
+  }
+  .tree-caret.expanded { transform: rotate(90deg); }
+  .tree-children { display: none; margin-left: 14px; }
+  .tree-children.expanded { display: block; }
+  .tree-row label, .tree-leaf { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; flex: 0 0 auto; }
+  .tree-row label span, .tree-leaf span { white-space: nowrap; }
+  .tree-leaf { padding: 3px 0; margin-left: 2px; }
+  .tree-node.city-node { margin-left: 2px; }
+  .tree-hint { color: var(--text-placeholder); font-size: 11px; margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+
+  /* ---------- 历史 / 确认 / 提示 ---------- */
+  .timeline { padding-left: 8px; }
+  .timeline-item { position: relative; padding: 0 0 18px 22px; border-left: 1px solid var(--border); }
+  .timeline-item:last-child { border-left-color: transparent; }
+  .timeline-item::before { content: ""; position: absolute; left: -5px; top: 3px; width: 9px; height: 9px; border-radius: 50%; background: var(--primary); }
+  .timeline-item .t-time { color: var(--text-sub); font-size: 12px; margin-bottom: 4px; }
+  .timeline-item .t-body b { font-size: 13px; }
+  .timeline-item .t-body p { margin: 5px 0 0; color: var(--text-sub); font-size: 12px; }
+  .confirm-modal { width: 460px; }
+  .confirm-body { padding: 24px; font-size: 14px; color: var(--text); line-height: 1.8; }
+  #toast {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-10px);
+    background: #1f2329; color: #fff; padding: 9px 18px; border-radius: 4px;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 200; font-size: 13px;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body data-page-node-id="dLuwXJ709Y2BOa8CsPZG1L">
+
+<!-- 顶部与左侧框架 -->
+<header data-page-node-id="QKLXGVaufDn7YNZLzuWrS0" class="topbar">
+  <div data-page-node-id="VnzvvQ9GumJej8fQtg60EE" class="brand">
+    <div data-page-node-id="QCcAh6EHerh6rAb6Eam8qv" class="brand-logo">药</div>
+    <div data-page-node-id="dRXsK1KOzAshQfLWb4k6Uo"><div data-page-node-id="HimJF1c0oyvwXRSlMl6z80" class="brand-name">药帮帮</div><div data-page-node-id="yhPOlRsrv6CEvmXm0eCrp2" class="brand-sub">采药易 · ERP-链接正常</div></div>
+  </div>
+  <div data-page-node-id="B2VbjvDrh1NBO5EPTjeOwu" class="top-search">搜索页面</div>
+  <div data-page-node-id="GJJnzDHIIRY1ex4kMKAQ6U" class="top-links">
+    <span data-page-node-id="OjlmUsBmvOsyH4U3n9tD3e">医疗器械质量公告汇总（2026）第21期</span><span data-page-node-id="5z4lAPE3BfHT74nNEfKqQG">规则中心</span><span data-page-node-id="VGnlW1dFFHS7uQbbSNOFHY">下载APP ∨</span><span data-page-node-id="YiBL2fr7gOVMDz1Sr66ChQ">导出任务列表</span><span data-page-node-id="WhZKWTFNM7EGzqJEEFNbHx" class="user">yuanyihaos ∨</span>
+  </div>
+</header>
+
+<div data-page-node-id="zVdW06bpTxI6XMu7hE453a" class="layout">
+  <aside data-page-node-id="yyBfVHLNyGNbg779gMbSHa" class="sidebar">
+    <div data-page-node-id="ZZup6a9m0dVSSysTEBv1uV" class="side-main">
+      <div data-page-node-id="WTYZi3CaOarw8rYrnZG5sF">常用</div><div data-page-node-id="kdx5CAj0W8YB62VRPxKEIK">商品</div><div data-page-node-id="evePtj73mABSXWULm5k2yi">订单</div><div data-page-node-id="TEnOQOxIE0GMekXdAggSRR">售后</div><div data-page-node-id="9RvAxY1NP0MkwcpDRy9hLB">客户</div><div data-page-node-id="1eGgMypHgjZ5n0jKEejkxH">数据</div><div data-page-node-id="xRBbx66vayL926hfcd86nr" class="active">营销</div><div data-page-node-id="JG7FtAsGGyG9vK2eBGMEa1">资质</div><div data-page-node-id="XiQCBxOdFwRb2DuYG7DUfT">店铺</div><div data-page-node-id="78nUDhVqLzNgIFEbp0CfT6">资金</div>
+    </div>
+    <div data-page-node-id="D881J87HRwKlSmvPxKgunn" class="side-sub">
+      <div data-page-node-id="Dot48ma7Dp8GlUwILdEJcD" class="group-title">营销工具</div>
+      <div data-page-node-id="RP4vrTazOphHdQM8HHZBTs" class="item">特点活动</div>
+      <div data-page-node-id="GTiZwupvwMDpkcECqYDvaH" class="item active">积分返利</div>
+      <div data-page-node-id="lJKwrn9z7Aw8H2P0tZGciI" class="item">限时抢购会场</div>
+      <div data-page-node-id="4jriB4DNqjfjhQMG1o4U1l" class="item">促销宣传</div>
+      <div data-page-node-id="oAxGAHFim9aANmmUnQvD4f" class="item">平台营销活动</div>
+      <div data-page-node-id="4l7aMLxgEDuklBCl05zHzi" class="item">推广位申请</div>
+      <div data-page-node-id="uTtmOiT7QqrFJu1EGI6e5t" class="item">店铺优惠券</div>
+    </div>
+  </aside>
+
+  <main data-page-node-id="iOd2PC0xqpsnScWfoWk33r" class="content">
+    <div data-page-node-id="fV2o5MwDnUxQplxhDIz48n" class="tabs">
+      <div data-page-node-id="0vYkFjMbTPH9KkwFKcqq4u" class="tab">首页</div><div data-page-node-id="l7xv8qoeAi1Hw2dAJ9Myfn" class="tab">商品列表 <span data-page-node-id="A7Wy0XvuNKIyf0pN7GyHGW" class="close">×</span></div>
+      <div data-page-node-id="4DeDbdf9CWPDSVV3muqRNK" class="tab active">积分返利 <span data-page-node-id="Ug2ai9WVoifMre1ejAnGwD" class="close">×</span></div>
+    </div>
+
+    <section data-page-node-id="TispZ7LiXExJEse758yqoi" class="card">
+      <h3 data-page-node-id="y47FlnMwDPpZC5KW6HfmAO">药店配置</h3>
+      <div data-page-node-id="GHERDZflnefRzgsJCOSWph" class="config-row">
+        <div data-page-node-id="BWWt5qwEV6Sg2Xa7C24Sl9" class="config-label">统计药店类型</div>
+        <div data-page-node-id="FDQhNDB5qEAaBx0yIxUOiE" class="checks">
+          <label data-page-node-id="CaiKPIMnaSmjEgXVM6IGWI"><input data-page-node-id="qucddBlEa3YsIgeP4t6G09" type="checkbox" checked="">零售单体</label>
+          <label data-page-node-id="THBHDaQMipkZJiXgyrhm8G"><input data-page-node-id="v5r3uN9ODdLO9ryrvt1rah" type="checkbox" checked="">第三终端</label>
+          <label data-page-node-id="F2J8OZOmBUqq44A5oxGeWo"><input data-page-node-id="ICG23tIxn9gFxnBpaFCCWs" type="checkbox" checked="">民营医院</label>
+          <label data-page-node-id="z5bPj4HFfGRWVsMQtF3qZz"><input data-page-node-id="oeakRaSXZsPp5WqxeSwci5" type="checkbox" checked="">连锁总部（批零一体）</label>
+          <label data-page-node-id="TJQ6XLXb1FB6QdLU3RA04U"><input data-page-node-id="Ph6Bm67ZKG31REjoe5tukH" type="checkbox" checked="">连锁加盟</label>
+          <label data-page-node-id="9qqLY72dzT4lPg8OBaYQNN"><input data-page-node-id="DV5Htw9brXUFOWqC9CCmhH" type="checkbox" checked="">连锁总部（纯连锁）</label>
+          <label data-page-node-id="WZVB2aslDX88QLS0z5OwTS"><input data-page-node-id="uMSpNN9Sn3SfmpzLYIHS7I" type="checkbox" checked="">商业公司</label>
+          <label data-page-node-id="XwdsvvUur81gD7jgkbmMJZ"><input data-page-node-id="AhTBylUQfHuPK57Iu5loUl" type="checkbox" checked="">医疗器械经营店</label>
+        </div>
+      </div>
+      <div data-page-node-id="UJTfVXvZ3HU0DOVphjdA7Y" class="config-row">
+        <div data-page-node-id="HpTl2VoCXAHSA8CNjCFBJu" class="config-label">客户白名单</div>
+        <div data-page-node-id="ouLlCkVyCqFOI8YTAdgBTv"><button data-page-node-id="pT61McO3Iav8aAca5tVkoF" class="link-button">选择组别</button><div data-page-node-id="9vKPARk4spQbCnRTGXvHhI" class="config-hint">选择白名单创建了组别后，仅名单内客户可参与本返利任务。</div></div>
+      </div>
+      <div data-page-node-id="OKJ25dnwDizAbhWbGOGBHP" class="config-row">
+        <div data-page-node-id="TZUVgIGaKcCU9QFUBXi7N8" class="config-label">客户黑名单</div>
+        <div data-page-node-id="xElGETPvao0nRrquQeyKU2"><button data-page-node-id="ZlrHbCYY6g2bHBRFCH0dGd" class="link-button">选择组别</button><div data-page-node-id="RlO8j6xu2YqBaseWPErgT9" class="config-hint">选择拒绝创建班组后，名单内客户不可参与本返利任务。</div></div>
+      </div>
+      <div data-page-node-id="no231jQnQvcQvaSAOX7U78" class="config-row">
+        <div data-page-node-id="NZvrRXxafHEzsoOLj5NTFB" class="config-label">投放区域</div>
+        <div><button data-page-node-id="iLsARAHIfPpWgmsZpWe8rN" class="link-button" id="openDrawerBtn">选择组别</button><div data-page-node-id="b0IaIw6XWFsOn56CsIRAnF" class="config-hint">选填项，可配置一个可参与本返利任务的区域组别，按省 / 市 / 区三级地区进行投放管理。</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 抽屉遮罩与抽屉 -->
+<div data-page-node-id="kTL6pT5yMSY8PpFPPT9Mhq" class="mask" id="drawerMask"></div>
+<aside data-page-node-id="zwFHErBNsYF7hW8fZMCuQq" class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="投放区域配置">
+  <div data-page-node-id="BRuSnrQ5GinNIIAwXnhqpN" class="drawer-header">
+    <div data-page-node-id="T0roOQEbh0nOKoHwlN9Vrt"><h2 data-page-node-id="NotJ57Erl3NeN14zaWw2Tb">投放区域</h2><p data-page-node-id="CBejZUPDVgqGpnI6JzASCZ">管理区域组别及其包含地区，支持精确 / 模糊 / 地区组合筛选</p></div>
+    <button data-page-node-id="x14HW8DsH4UGHsYWnRFlDJ" class="close-x" id="closeDrawerBtn" aria-label="关闭抽屉">×</button>
+  </div>
+  <div data-page-node-id="ziD41BGwhGV7KaTvrkB3xH" class="drawer-body">
+    <div data-page-node-id="ANw1XEdOCZVo74tOVBY6Jx" class="filter-bar">
+      <div data-page-node-id="20VChGl4zfKkjURNCFclWV" class="filter-item">
+        <label data-page-node-id="6OV4tyUK3lHRxgBdtwMV8n" for="filterId">组别ID（精确匹配）</label>
+        <input data-page-node-id="WVMY9y6zBs1ngum4H1SCvp" id="filterId" placeholder="请输入完整组别ID" autocomplete="off">
+      </div>
+      <div data-page-node-id="lA703QwdpG6EDg9EOjhhpr" class="filter-item">
+        <label data-page-node-id="Bg35Jmig5ipELB0DVJvfvH" for="filterName">区域组别名称（模糊匹配）</label>
+        <input data-page-node-id="E4ggFCXqyDni1RLCfTmPfP" id="filterName" placeholder="请输入名称关键词" autocomplete="off">
+      </div>
+      <div data-page-node-id="ghEYb3U59RulAhsIwVOD9B" class="filter-item region-filter">
+        <label data-page-node-id="ZdUvjZ6RGlgWlyHlZtLEcb">包含地区</label>
+        <div data-page-node-id="mRRVyDrGPbbWDfdbETu1vo" class="region-select-wrap">
+          <div data-page-node-id="KUmMHtvxnNBSC5kCE6TmO9" class="region-select" id="regionSelectBtn" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+            <span data-page-node-id="edjbzYybfugcJIbBdkXMWe" class="region-tags-input" id="regionTags"><span class="region-placeholder">请选择包含地区</span></span><span class="region-clear" id="regionClearTagBtn" title="清空地区" aria-label="清空地区">×</span><span data-page-node-id="6HgPcU0Fpz6TNsBUK7mAD1" class="caret">▾</span>
+          </div>
+          <div data-page-node-id="klkNOZ3PCbkks5Ocq4DnQb" class="region-panel" id="regionPanel" role="listbox" aria-label="省市区三级联动">
+            <div data-page-node-id="Sq3ZlsrNbYLEkSGEJfDtFj" class="casc-col" id="provinceCol"></div>
+            <div data-page-node-id="4RTaq1VU5cwLEkwIWjOVIn" class="casc-col" id="cityCol"></div>
+            <div data-page-node-id="H5DyVpBzDg5GcTBbJv7qs7" class="casc-col" id="districtCol"></div>
+            <div data-page-node-id="E6o4xH5NzbEbtjYzyZ8as4" class="casc-foot"><button data-page-node-id="qlsQgG4tRs6CmrN0007CDv" class="btn-text" id="clearRegionBtn">清空地区</button><button data-page-node-id="q2commitRegion" class="btn btn-primary btn-xs" id="confirmRegionBtn">确定</button></div>
+          </div>
+        </div>
+      </div>
+      <div data-page-node-id="jIAMzFswyQNzvmGAokvB5B" class="filter-actions">
+        <button data-page-node-id="wSLB2hEVY4UX4eIEYhhm7r" class="btn btn-primary" id="searchBtn">搜索</button>
+        <button data-page-node-id="huDlP5KcopvzHCRb4Cqe3U" class="btn" id="exportBtn">导出</button>
+        <button data-page-node-id="QjloLD3GsV3wVcy2R6z23S" class="btn" id="addBtn">新增</button>
+      </div>
+    </div>
+
+    <div data-page-node-id="QwuNPTS6q4UuejNg7HpBFD" class="table-area">
+      <table data-page-node-id="kr5QYBM8LGK9obImZnWAyG">
+        <colgroup data-page-node-id="u9Lm4FOujY1AKsPJOPCrBD"><col data-page-node-id="mGW0wn8ZapH5MvL3WUxKR3" style="width:9%"><col data-page-node-id="uES7kx26KpORxVf7fcvqiD" style="width:17%"><col data-page-node-id="X8UL57ZjYWxNW9yMQi2DDu" style="width:20%"><col data-page-node-id="h2bKbTa5FrufEAfejWlohV" style="width:34%"><col data-page-node-id="QPWQPkmhIwihc3HvOyvgNj" style="width:20%"></colgroup>
+        <thead data-page-node-id="RPO7tqJJyVcZoIvqCU0AHy"><tr data-page-node-id="AoSGNpysmDssVOxUIaxCiH"><th data-page-node-id="rSJ6M6ehSLdbNjC56N2CiW"><input type="checkbox" id="selectAllRows" aria-label="全选当前列表"></th><th data-page-node-id="zGox89b0tAzxgUHmfaAVk2">组别ID</th><th data-page-node-id="gJ2CbTsYg1Jjbj3m8YRP5l">区域组别名称</th><th data-page-node-id="nDqICDjQrKCbxNE1V5dweR">操作</th><th data-page-node-id="8WJDNhpJH8RFOsAzGXwGkJ">创建时间</th></tr></thead>
+        <tbody data-page-node-id="1p5yiJFgdKkOglWqtFjVpo" id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination-bar">
+      <span class="pagination-total">总共 <b id="totalCount">0</b> 条数据</span>
+      <div class="pagination-controls">
+        <button class="page-btn" id="prevPage" aria-label="上一页">‹</button>
+        <div class="page-numbers" id="pageNumbers"></div>
+        <button class="page-btn" id="nextPage" aria-label="下一页">›</button>
+      </div>
+      <select class="page-size" id="pageSize" aria-label="每页条数">
+        <option value="10">10 条/页</option>
+        <option value="20">20 条/页</option>
+        <option value="50">50 条/页</option>
+      </select>
+    </div>
+    <div data-page-node-id="XvnFTVKRVBTJBBCJ8H5y1k" class="drawer-footer">
+      <span class="footer-hint">已选择 <b id="selectedCount">0</b> 个投放区域</span>
+      <div class="footer-actions">
+        <button class="btn" id="cancelSelectBtn">取消</button>
+        <button class="btn btn-primary" id="confirmSelectBtn" disabled>确认选择</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- 新增 / 编辑弹窗 -->
+<div data-page-node-id="JRcxSseadtDDmYI32z3geG" class="mask modal-mask" id="formMask"></div>
+<div data-page-node-id="z6Qs0BZvGCLGOfpHKwyhMp" class="modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+  <div data-page-node-id="YELzzyvIt5pG3komR6hxXy" class="modal-header">
+    <h3 data-page-node-id="RXcrbHGk7vrYtkJ8IoxcH1" id="formModalTitle">新增区域组别</h3>
+    <button data-page-node-id="kX3TyWOy9B158GUHR5Edoe" class="close-x" id="closeFormBtn" aria-label="关闭弹窗">×</button>
+  </div>
+  <div data-page-node-id="KOCDBsQMmP4okjajPvcl92" class="modal-body">
+    <div data-page-node-id="SC0yQW80sUV7mFtiLfhWTV" class="form-row">
+      <div data-page-node-id="j76W9cnfHnDkZrH8m9PyzI" class="form-label required">区域名</div>
+      <div data-page-node-id="2T14i8Vfx5BAJKlxkeVikB" class="form-control">
+        <input data-page-node-id="6TiS7bQZAfJyB4nF9dGHM2" id="formName" placeholder="请输入" maxlength="40" autocomplete="off">
+        <div data-page-node-id="OnuIXfyCZvOTwYdAsCDulK" class="field-error" id="errName">请输入区域名</div>
+      </div>
+    </div>
+    <div data-page-node-id="TH7EChg2HEFpt4LYtxGaA7" class="form-row">
+      <div data-page-node-id="DthbSjmQ2fn7k6ngcTt0bq" class="form-label required">区域描述</div>
+      <div data-page-node-id="C0z6c4HTitC01j9wq5qy56" class="form-control">
+        <textarea data-page-node-id="SSz7d92uyPgivhtzRDAYRG" id="formDesc" placeholder="请输入" maxlength="200"></textarea>
+        <div data-page-node-id="7ZfjX5KqnP2d50WWmFGMMA" class="field-error" id="errDesc">请输入区域描述</div>
+      </div>
+    </div>
+    <div data-page-node-id="zDAKNf8GMurEVNmkZ3XEfc" class="form-row">
+      <div data-page-node-id="56odL3I12WQLynmDaBKJnu" class="form-label">区域</div>
+      <div data-page-node-id="ZapwfmpABsj7K7EAy0bmuM" class="form-control">
+        <div data-page-node-id="hyqk8Sc7cu8OnRX1hNNiUw" class="tree-toolbar"><label data-page-node-id="hp3MAsHwT8Aat1v6sh0nVk"><input data-page-node-id="nEfJCdc2mtK70S7NKrEtk1" type="checkbox" id="selectAllRegions"> 全选</label></div>
+        <div data-page-node-id="PeaGRBNlwRBtUiw87EFoaU" class="region-tree" id="regionTree"></div>
+        <div data-page-node-id="eJJXsCOhqXI6jD1HeBEO7p" class="field-error" id="errRegion">请至少选择一个地区</div>
+        <div data-page-node-id="HC1adThUo6ATF2EjK084QN" class="tree-hint">已选择 <b data-page-node-id="d2P6h12kxHn3TC2ZB2e64y" id="checkedCount">0</b> 个地区 · 勾选父级将自动级联勾选下级地区</div>
+      </div>
+    </div>
+  </div>
+  <div data-page-node-id="xowT5nr7HNdAGMX1uoxuID" class="modal-footer">
+    <button data-page-node-id="3w2Yy0BUC3g6UG3QgrmmMR" class="btn" id="cancelFormBtn">取消</button>
+    <button data-page-node-id="HWzqkfBqony1eXLwnGYIcL" class="btn btn-primary" id="submitFormBtn">提交</button>
+  </div>
+</div>
+
+<!-- 编辑记录弹窗 -->
+<div data-page-node-id="uoRxJ3PN9cngDF9LltvBTE" class="mask modal-mask" id="historyMask"></div>
+<div data-page-node-id="3n7d2VriKGG7BSONbKdnLu" class="modal" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle" style="width:540px">
+  <div data-page-node-id="ziiia11OHG082mSVgpxAne" class="modal-header"><h3 data-page-node-id="6AbEAWtC2qrwdWlyfwDfpl" id="historyTitle">编辑记录</h3><button data-page-node-id="4cXAIaGWLeo1EUs4GVkBle" class="close-x" id="closeHistoryBtn" aria-label="关闭">×</button></div>
+  <div data-page-node-id="y4kj4uV7MMcMnPe96nDXPK" class="modal-body"><div data-page-node-id="BPCFfFY3rlrhJODPXxi5RB" class="timeline" id="historyContent"></div></div>
+  <div data-page-node-id="sIRPoZ5sI8BZXc5k5QF6xr" class="modal-footer"><button data-page-node-id="cDErgQ80HIxGkRqK5820vZ" class="btn" id="closeHistoryFootBtn">关闭</button></div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div data-page-node-id="llHyi7vjHeefCB4lCWl1Aw" class="mask modal-mask" id="confirmMask"></div>
+<div data-page-node-id="SIR06HTPr7vOLpvWSYzaNe" class="modal confirm-modal" id="confirmModal" role="alertdialog" aria-modal="true">
+  <div data-page-node-id="Het5vc1BAP9nGSoG8xWLJB" class="confirm-body" id="confirmText">确认删除该区域组别？</div>
+  <div data-page-node-id="KcODcdyxAEbHhQlq5wrdwa" class="modal-footer"><button data-page-node-id="eoKIgInvi3FLTJ669nFdjl" class="btn" id="confirmCancelBtn">取消</button><button data-page-node-id="EE3NwPOcvXHBwjWgLqJJFa" class="btn btn-primary" id="confirmOkBtn">确定</button></div>
+</div>
+
+<!-- 多选提示弹窗 -->
+<div class="mask modal-mask" id="alertMask"></div>
+<div class="modal confirm-modal" id="alertModal" role="alertdialog" aria-modal="true">
+  <div class="confirm-body" id="alertText">请选择一个投放区域，不可多选</div>
+  <div class="modal-footer"><button class="btn btn-primary" id="alertOkBtn">确定</button></div>
+</div>
+
+<div data-page-node-id="Xo6OfOvlc1j91whrfCr4X7" id="toast" role="status"></div>
+
+<script data-page-node-id="XA1MTuDMODnwTFX1a8eiNS" data-pnid-children="cmvhgbez9BCdYbmi4lZvlX">
+(function () {
+  'use strict';
+
+  /* ---------------- 数据 ---------------- */
+  function region(province, city, districts) {
+    return { name: province, children: districts ? [{ name: city, children: districts.map(function (d) { return { name: d }; }) }] : [] };
+  }
+  var REGION_DATA = [
+    region('北京市', '市辖区', ['东城区', '西城区', '朝阳区', '海淀区', '丰台区']),
+    region('天津市', '市辖区', ['和平区', '河东区', '南开区']),
+    region('河北省', '石家庄市', ['长安区', '桥西区']),
+    region('山西省', '太原市', ['小店区', '迎泽区']),
+    region('内蒙古自治区', '呼和浩特市', ['回民区', '玉泉区']),
+    region('辽宁省', '沈阳市', ['和平区', '沈河区']),
+    region('吉林省', '长春市', ['南关区', '宽城区']),
+    region('黑龙江省', '哈尔滨市', ['道里区', '南岗区']),
+    region('上海市', '市辖区', ['黄浦区', '徐汇区', '浦东新区', '静安区']),
+    { name: '江苏省', children: [
+      { name: '南京市', children: [{ name: '玄武区' }, { name: '秦淮区' }, { name: '鼓楼区' }] },
+      { name: '无锡市', children: [{ name: '梁溪区' }, { name: '滨湖区' }] },
+      { name: '徐州市', children: [{ name: '云龙区' }, { name: '鼓楼区' }] },
+      { name: '常州市', children: [{ name: '天宁区' }, { name: '钟楼区' }, { name: '新北区' }, { name: '武进区' }, { name: '溧阳市' }, { name: '金坛区' }] },
+      { name: '苏州市', children: [{ name: '姑苏区' }, { name: '工业园区' }] },
+      { name: '南通市', children: [{ name: '崇川区' }] },
+      { name: '连云港市', children: [{ name: '海州区' }] },
+      { name: '淮安市', children: [{ name: '清江浦区' }] },
+      { name: '盐城市', children: [{ name: '亭湖区' }] },
+      { name: '扬州市', children: [{ name: '广陵区' }] }
+    ] },
+    { name: '浙江省', children: [
+      { name: '杭州市', children: [{ name: '上城区' }, { name: '西湖区' }, { name: '滨江区' }] },
+      { name: '宁波市', children: [{ name: '海曙区' }, { name: '鄞州区' }] }
+    ] },
+    region('安徽省', '合肥市', ['蜀山区', '包河区']),
+    { name: '福建省', children: [
+      { name: '福州市', children: [{ name: '鼓楼区' }, { name: '台江区' }] },
+      { name: '厦门市', children: [{ name: '思明区' }, { name: '湖里区' }] }
+    ] },
+    region('江西省', '南昌市', ['东湖区', '西湖区']),
+    { name: '山东省', children: [
+      { name: '济南市', children: [{ name: '历下区' }, { name: '市中区' }] },
+      { name: '青岛市', children: [{ name: '市南区' }, { name: '市北区' }] }
+    ] },
+    region('河南省', '郑州市', ['金水区', '二七区'])
+  ];
+
+  function R(p, c, d) { return { province: p, city: c, district: d }; }
+  var rows = [
+    { id: '000001', name: '华东核心投放区', desc: '覆盖常州主城区及上海重点区域', regions: [R('江苏省','常州市','天宁区'), R('江苏省','常州市','钟楼区'), R('上海市','市辖区','浦东新区')], created: '2026-03-18 10:24' },
+    { id: '000002', name: '江苏省常州市全域', desc: '常州市全部区县投放', regions: [R('江苏省','常州市','天宁区'), R('江苏省','常州市','新北区'), R('江苏省','常州市','武进区')], created: '2026-04-02 15:07' },
+    { id: '000003', name: '华北重点区域', desc: '北京、天津核心城区', regions: [R('北京市','市辖区','朝阳区'), R('天津市','市辖区','南开区')], created: '2026-04-11 09:38' },
+    { id: '000004', name: '浙江省杭州市及周边', desc: '杭州主城区与宁波鄞州', regions: [R('浙江省','杭州市','西湖区'), R('浙江省','杭州市','滨江区'), R('浙江省','宁波市','鄞州区')], created: '2026-05-06 16:52' },
+    { id: '000005', name: '福建省厦门市', desc: '厦门思明区试点投放', regions: [R('福建省','厦门市','思明区')], created: '2026-05-21 11:15' },
+    { id: '000006', name: '吉林省长春市', desc: '长春南关区试点投放', regions: [R('吉林省','长春市','南关区')], created: '2026-06-10 14:20' }
+  ];
+
+  var filteredRows = [];
+  var currentPage = 1;
+  var pageSize = 10;
+  var selectedIds = new Set();
+  var currentPath = { province: '', city: '', district: '' };
+  var panelState = { province: '', city: '', district: '' };
+  var panelTouched = false;
+  var checkedRegions = new Set();
+  var editingId = null;
+  var confirmCallback = null;
+  var idCounter = 7;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function toast(message) {
+    var el = $('toast');
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function nowString() {
+    var d = new Date();
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function getProvince(name) {
+    for (var i = 0; i < REGION_DATA.length; i++) { if (REGION_DATA[i].name === name) return REGION_DATA[i]; }
+    return null;
+  }
+  function getCity(provinceName, cityName) {
+    var p = getProvince(provinceName);
+    if (!p) return null;
+    for (var i = 0; i < p.children.length; i++) { if (p.children[i].name === cityName) return p.children[i]; }
+    return null;
+  }
+  function allLeafPaths() {
+    var paths = [];
+    REGION_DATA.forEach(function (p) {
+      p.children.forEach(function (c) {
+        c.children.forEach(function (d) { paths.push(p.name + '/' + c.name + '/' + d.name); });
+      });
+    });
+    return paths;
+  }
+  function formatRegions(regions) {
+    if (!regions || regions.length === 0) return '-';
+    var labels = regions.slice(0, 2).map(function (r) { return r.province + '/' + r.city + '/' + r.district; });
+    if (regions.length > 2) labels.push('等' + regions.length + '个地区');
+    return labels.join('、');
+  }
+
+  /* ---------------- 抽屉开关 ---------------- */
+  function openDrawer() {
+    $('drawer').classList.add('open');
+    $('drawerMask').classList.add('open');
+    applyFilters();
+  }
+  function closeDrawer() {
+    $('drawer').classList.remove('open');
+    $('drawerMask').classList.remove('open');
+    $('regionPanel').classList.remove('open');
+    $('regionSelectBtn').setAttribute('aria-expanded', 'false');
+  }
+  $('openDrawerBtn').addEventListener('click', openDrawer);
+  $('closeDrawerBtn').addEventListener('click', closeDrawer);
+  $('drawerMask').addEventListener('click', function () {
+    if ($('formModal').classList.contains('open') || $('historyModal').classList.contains('open') || $('confirmModal').classList.contains('open') || $('alertModal').classList.contains('open')) return;
+    closeDrawer();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if ($('alertModal').classList.contains('open')) {
+      $('alertMask').classList.remove('open');
+      $('alertModal').classList.remove('open');
+      return;
+    }
+    if ($('confirmModal').classList.contains('open')) { closeConfirm(); return; }
+    if ($('formModal').classList.contains('open')) { closeForm(); return; }
+    if ($('historyModal').classList.contains('open')) { closeHistory(); return; }
+    // 级联面板打开时 ESC 不做任何事：收起只由「确定」或点击面板外触发
+    if ($('regionPanel').classList.contains('open')) return;
+    if ($('drawer').classList.contains('open')) closeDrawer();
+  });
+
+  /* ---------------- 筛选、表格与分页 ---------------- */
+  function applyFilters() {
+    var idVal = $('filterId').value.trim();
+    var nameVal = $('filterName').value.trim().toLowerCase();
+    filteredRows = rows.filter(function (row) {
+      if (idVal && row.id !== idVal) return false;
+      if (nameVal && row.name.toLowerCase().indexOf(nameVal) === -1) return false;
+      if (currentPath.province) {
+        var matched = row.regions.some(function (r) {
+          return r.province === currentPath.province &&
+            (!currentPath.city || r.city === currentPath.city) &&
+            (!currentPath.district || r.district === currentPath.district);
+        });
+        if (!matched) return false;
+      }
+      return true;
+    });
+    var visibleIds = new Set(filteredRows.map(function (r) { return r.id; }));
+    selectedIds.forEach(function (id) { if (!visibleIds.has(id)) selectedIds.delete(id); });
+    currentPage = 1;
+    renderTable();
+  }
+  function renderPagination() {
+    var pages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+    $('totalCount').textContent = filteredRows.length;
+    $('prevPage').disabled = currentPage <= 1;
+    $('nextPage').disabled = currentPage >= pages;
+    var start = Math.max(1, currentPage - 2);
+    var end = Math.min(pages, start + 4);
+    start = Math.max(1, end - 4);
+    var html = '';
+    for (var i = start; i <= end; i++) {
+      html += '<button class="page-num' + (i === currentPage ? ' active' : '') + '" data-page="' + i + '">' + i + '</button>';
+    }
+    $('pageNumbers').innerHTML = html;
+  }
+  function syncFooterState() {
+    $('selectedCount').textContent = selectedIds.size;
+    $('confirmSelectBtn').disabled = selectedIds.size === 0;
+  }
+  function renderTable() {
+    var pages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+    if (currentPage > pages) currentPage = pages;
+    var startIndex = (currentPage - 1) * pageSize;
+    var pageRows = filteredRows.slice(startIndex, startIndex + pageSize);
+    var tbody = $('tableBody');
+    if (pageRows.length === 0) {
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="5">暂无符合条件的区域组别</td></tr>';
+    } else {
+      tbody.innerHTML = pageRows.map(function (row) {
+        return '<tr>' +
+          '<td><div class="cell-select"><input type="checkbox" data-id="' + esc(row.id) + '"' + (selectedIds.has(row.id) ? ' checked' : '') + ' aria-label="选择 ' + esc(row.name) + '"></div></td>' +
+          '<td title="' + esc(row.id) + '">' + esc(row.id) + '</td>' +
+          '<td title="' + esc(row.desc) + '">' + esc(row.name) + '</td>' +
+          '<td><div class="ops">' +
+            '<button class="btn-text" data-action="edit" data-id="' + esc(row.id) + '">编辑</button>' +
+            '<button class="btn-text" data-action="copy" data-id="' + esc(row.id) + '">复制</button>' +
+            '<button class="btn-text" data-action="history" data-id="' + esc(row.id) + '">编辑记录</button>' +
+            '<button class="btn-text danger" data-action="delete" data-id="' + esc(row.id) + '">删除</button>' +
+          '</div></td>' +
+          '<td>' + esc(row.created) + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+    renderPagination();
+    syncSelectAllHeader();
+    syncFooterState();
+  }
+  function syncSelectAllHeader() {
+    var boxes = $('tableBody').querySelectorAll('input[type="checkbox"]');
+    var checkedCount = 0;
+    boxes.forEach(function (box) { if (box.checked) checkedCount++; });
+    var head = $('selectAllRows');
+    head.checked = boxes.length > 0 && checkedCount === boxes.length;
+    head.indeterminate = checkedCount > 0 && checkedCount < boxes.length;
+  }
+  $('selectAllRows').addEventListener('change', function (e) {
+    $('tableBody').querySelectorAll('input[type="checkbox"]').forEach(function (box) {
+      box.checked = e.target.checked;
+      if (e.target.checked) selectedIds.add(box.getAttribute('data-id'));
+      else selectedIds.delete(box.getAttribute('data-id'));
+    });
+    syncSelectAllHeader();
+    syncFooterState();
+  });
+  $('tableBody').addEventListener('change', function (e) {
+    if (!e.target.matches('input[type="checkbox"]')) return;
+    var id = e.target.getAttribute('data-id');
+    if (e.target.checked) selectedIds.add(id);
+    else selectedIds.delete(id);
+    syncSelectAllHeader();
+    syncFooterState();
+  });
+  $('prevPage').addEventListener('click', function () {
+    if (currentPage > 1) { currentPage--; renderTable(); }
+  });
+  $('nextPage').addEventListener('click', function () {
+    var pages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+    if (currentPage < pages) { currentPage++; renderTable(); }
+  });
+  $('pageNumbers').addEventListener('click', function (e) {
+    var btn = e.target.closest('.page-num');
+    if (!btn) return;
+    currentPage = Number(btn.getAttribute('data-page'));
+    renderTable();
+  });
+  $('pageSize').addEventListener('change', function (e) {
+    pageSize = Number(e.target.value);
+    currentPage = 1;
+    renderTable();
+  });
+  $('cancelSelectBtn').addEventListener('click', function () {
+    selectedIds.clear();
+    renderTable();
+    closeDrawer();
+  });
+  $('confirmSelectBtn').addEventListener('click', function () {
+    if (selectedIds.size === 0) return;
+    if (selectedIds.size > 1) {
+      $('alertMask').classList.add('open');
+      $('alertModal').classList.add('open');
+      return;
+    }
+    var chosen = rows.find(function (r) { return selectedIds.has(r.id); });
+    toast('已确认选择：' + (chosen ? chosen.name : ''));
+    closeDrawer();
+  });
+  $('alertOkBtn').addEventListener('click', function () {
+    $('alertMask').classList.remove('open');
+    $('alertModal').classList.remove('open');
+  });
+  $('alertMask').addEventListener('click', function () {
+    $('alertMask').classList.remove('open');
+    $('alertModal').classList.remove('open');
+  });
+  $('searchBtn').addEventListener('click', applyFilters);
+  $('filterId').addEventListener('keydown', function (e) { if (e.key === 'Enter') applyFilters(); });
+  $('filterName').addEventListener('keydown', function (e) { if (e.key === 'Enter') applyFilters(); });
+
+  /* ---------------- 三级级联（截图二） ---------------- */
+  function setPanelLevel() {
+    var panel = $('regionPanel');
+    panel.classList.toggle('show-city', !!panelState.province);
+    panel.classList.toggle('show-district', !!panelState.city);
+  }
+  function renderCascader() {
+    var p = getProvince(panelState.province);
+    $('provinceCol').innerHTML = REGION_DATA.map(function (item) {
+      return '<div class="casc-item ' + (item.name === panelState.province ? 'active' : '') + '" data-level="province" data-name="' + esc(item.name) + '">' + esc(item.name) + '<span class="arrow">›</span></div>';
+    }).join('');
+    var c = p ? getCity(p.name, panelState.city) : null;
+    $('cityCol').innerHTML = p ? p.children.map(function (item) {
+      return '<div class="casc-item ' + (item.name === panelState.city ? 'active' : '') + '" data-level="city" data-name="' + esc(item.name) + '">' + esc(item.name) + '<span class="arrow">›</span></div>';
+    }).join('') : '';
+    $('districtCol').innerHTML = c ? c.children.map(function (item) {
+      return '<div class="casc-item ' + (item.name === panelState.district ? 'active' : '') + '" data-level="district" data-name="' + esc(item.name) + '">' + esc(item.name) + '</div>';
+    }).join('') : '';
+    setPanelLevel();
+    if ($('regionPanel').classList.contains('open')) {
+      ['provinceCol', 'cityCol', 'districtCol'].forEach(function (id) {
+        var active = $(id).querySelector('.casc-item.active');
+        if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
+      });
+    }
+  }
+  function updateRegionDisplay() {
+    var box = $('regionTags');
+    var parts = [currentPath.province, currentPath.city, currentPath.district].filter(Boolean);
+    $('regionSelectBtn').classList.toggle('has-value', parts.length > 0);
+    box.innerHTML = '';
+    if (parts.length === 0) {
+      var ph = document.createElement('span');
+      ph.className = 'region-placeholder';
+      ph.textContent = '请选择包含地区';
+      box.appendChild(ph);
+      return;
+    }
+    parts.forEach(function (text, index) {
+      if (index > 0) {
+        var sep = document.createElement('span');
+        sep.className = 'crumb-sep';
+        sep.textContent = '›';
+        box.appendChild(sep);
+      }
+      var tag = document.createElement('span');
+      tag.className = 'crumb-tag';
+      tag.textContent = text;
+      box.appendChild(tag);
+    });
+  }
+  function clearRegionSelection() {
+    currentPath = { province: '', city: '', district: '' };
+    panelState = { province: '', city: '', district: '' };
+    panelTouched = false;
+    updateRegionDisplay();
+    renderCascader();
+  }
+  function closeRegionPanel() {
+    $('regionPanel').classList.remove('open');
+    $('regionSelectBtn').setAttribute('aria-expanded', 'false');
+  }
+  function commitPanelPath() {
+    currentPath = { province: panelState.province, city: panelState.city || '', district: panelState.district || '' };
+    updateRegionDisplay();
+    panelTouched = false;
+  }
+  $('regionSelectBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var panel = $('regionPanel');
+    var willOpen = !panel.classList.contains('open');
+    panel.classList.toggle('open', willOpen);
+    $('regionSelectBtn').setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) {
+      panelState = { province: currentPath.province, city: currentPath.city, district: currentPath.district };
+      panelTouched = false;
+      renderCascader();
+    }
+  });
+  $('regionClearTagBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    clearRegionSelection();
+  });
+  $('regionPanel').addEventListener('click', function (e) {
+    // 点击省/市会重绘列表，原节点被移除；必须阻止冒泡，否则 document 的"点击外部"逻辑会误判并收起面板
+    e.stopPropagation();
+    var item = e.target.closest('.casc-item');
+    if (!item) return;
+    var level = item.getAttribute('data-level');
+    var name = item.getAttribute('data-name');
+    if (level === 'province') {
+      // 选择省份后才展开二级城市，不直接写入筛选值
+      panelState.province = name;
+      panelState.city = '';
+      panelState.district = '';
+      panelTouched = true;
+      renderCascader();
+      return;
+    }
+    if (level === 'city') {
+      // 选择城市后才展开三级区县，不直接写入筛选值
+      panelState.city = name;
+      panelState.district = '';
+      panelTouched = true;
+      renderCascader();
+      return;
+    }
+    // 区县为可切换选择：再次点击同一区县 = 取消三级，面包屑回退到「省 › 市」
+    if (panelState.district === name) {
+      panelState.district = '';
+      currentPath = { province: panelState.province, city: panelState.city, district: '' };
+      panelTouched = true;
+      renderCascader();
+      updateRegionDisplay();
+      return;
+    }
+    // 首次点击区县：选中并高亮，面板保持展开；只有「确定」或点击面板外才收起
+    currentPath = { province: panelState.province, city: panelState.city, district: name };
+    panelState.district = name;
+    panelTouched = true;
+    renderCascader();
+    updateRegionDisplay();
+  });
+  $('confirmRegionBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    commitPanelPath();
+    closeRegionPanel();
+  });
+  $('clearRegionBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    clearRegionSelection();
+    // 清空属于面板内操作，面板保持展开，重新回到仅一级省份的状态
+  });
+  document.addEventListener('click', function (e) {
+    if ($('regionPanel').classList.contains('open') && !e.target.closest('.region-select-wrap')) {
+      if (panelTouched) commitPanelPath();
+      closeRegionPanel();
+    }
+  });
+
+  /* ---------------- 导出 ---------------- */
+  $('exportBtn').addEventListener('click', function () {
+    var head = ['筛选框（包含地区）', '组别ID', '区域组别名称', '操作', '创建时间'];
+    var lines = filteredRows.map(function (r) {
+      return [formatRegions(r.regions), r.id, r.name, '编辑/复制/编辑记录/删除', r.created];
+    });
+    var csv = '\uFEFF' + [head].concat(lines).map(function (cols) {
+      return cols.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '投放区域列表.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast('已导出当前筛选结果（' + filteredRows.length + ' 条）');
+  });
+
+  /* ---------------- 表单弹窗（截图三：措辞改为区域名/区域描述） ---------------- */
+  function buildTree() {
+    var html = REGION_DATA.map(function (p, pi) {
+      var pid = 'prov-' + pi;
+      var cityHtml = p.children.map(function (c, ci) {
+        var cid = 'city-' + pi + '-' + ci;
+        var leaves = c.children.map(function (d) {
+          var path = p.name + '/' + c.name + '/' + d.name;
+          return '<label class="tree-leaf"><input type="checkbox" data-path="' + esc(path) + '"><span>' + esc(d.name) + '</span></label>';
+        }).join('');
+        return '<div class="tree-node city-node">' +
+          '<div class="tree-row"><button type="button" class="tree-caret" data-toggle="' + cid + '" aria-label="展开/收起">▶</button>' +
+          '<label><input type="checkbox" data-city="' + esc(p.name + '/' + c.name) + '"><span>' + esc(c.name) + '</span></label></div>' +
+          '<div class="tree-children" id="' + cid + '">' + leaves + '</div></div>';
+      }).join('');
+      return '<div class="tree-node province-node">' +
+        '<div class="tree-row"><button type="button" class="tree-caret" data-toggle="' + pid + '" aria-label="展开/收起">▶</button>' +
+        '<label><input type="checkbox" data-province="' + esc(p.name) + '"><span>' + esc(p.name) + '</span></label></div>' +
+        '<div class="tree-children" id="' + pid + '">' + cityHtml + '</div></div>';
+    }).join('');
+    $('regionTree').innerHTML = html;
+  }
+  function pathsForCity(pName, cName) {
+    var c = getCity(pName, cName);
+    return c ? c.children.map(function (d) { return pName + '/' + cName + '/' + d.name; }) : [];
+  }
+  function pathsForProvince(pName) {
+    var p = getProvince(pName);
+    var paths = [];
+    if (p) p.children.forEach(function (c) { paths = paths.concat(pathsForCity(pName, c.name)); });
+    return paths;
+  }
+  function setPaths(paths, checked) {
+    paths.forEach(function (path) { if (checked) checkedRegions.add(path); else checkedRegions.delete(path); });
+  }
+  function syncTree() {
+    document.querySelectorAll('#regionTree input[data-path]').forEach(function (cb) {
+      cb.checked = checkedRegions.has(cb.getAttribute('data-path'));
+    });
+    document.querySelectorAll('#regionTree input[data-city]').forEach(function (cb) {
+      var parts = cb.getAttribute('data-city').split('/');
+      var paths = pathsForCity(parts[0], parts[1]);
+      var count = paths.filter(function (p) { return checkedRegions.has(p); }).length;
+      cb.checked = count > 0 && count === paths.length;
+      cb.indeterminate = count > 0 && count < paths.length;
+    });
+    document.querySelectorAll('#regionTree input[data-province]').forEach(function (cb) {
+      var paths = pathsForProvince(cb.getAttribute('data-province'));
+      var count = paths.filter(function (p) { return checkedRegions.has(p); }).length;
+      cb.checked = count > 0 && count === paths.length;
+      cb.indeterminate = count > 0 && count < paths.length;
+    });
+    var all = allLeafPaths();
+    var allCount = all.filter(function (p) { return checkedRegions.has(p); }).length;
+    $('selectAllRegions').checked = allCount > 0 && allCount === all.length;
+    $('selectAllRegions').indeterminate = allCount > 0 && allCount < all.length;
+    $('checkedCount').textContent = checkedRegions.size;
+  }
+  function clearErrors() {
+    ['errName', 'errDesc', 'errRegion'].forEach(function (id) { $(id).classList.remove('show'); });
+  }
+  function openForm(mode, row) {
+    clearErrors();
+    if (mode === 'edit') {
+      editingId = row.id;
+      $('formModalTitle').textContent = '编辑区域组别';
+      $('formName').value = row.name;
+      $('formDesc').value = row.desc;
+      checkedRegions = new Set(row.regions.map(function (r) { return r.province + '/' + r.city + '/' + r.district; }));
+    } else if (mode === 'copy') {
+      editingId = null;
+      $('formModalTitle').textContent = '复制区域组别';
+      $('formName').value = row.name + '（副本）';
+      $('formDesc').value = row.desc;
+      checkedRegions = new Set(row.regions.map(function (r) { return r.province + '/' + r.city + '/' + r.district; }));
+    } else {
+      editingId = null;
+      $('formModalTitle').textContent = '新增区域组别';
+      $('formName').value = '';
+      $('formDesc').value = '';
+      checkedRegions = new Set();
+    }
+    $('selectAllRegions').checked = false;
+    $('selectAllRegions').indeterminate = false;
+    syncTree();
+    $('formMask').classList.add('open');
+    $('formModal').classList.add('open');
+  }
+  function closeForm() {
+    $('formMask').classList.remove('open');
+    $('formModal').classList.remove('open');
+  }
+  $('addBtn').addEventListener('click', function () { openForm('add', null); });
+  $('closeFormBtn').addEventListener('click', closeForm);
+  $('cancelFormBtn').addEventListener('click', closeForm);
+  $('formMask').addEventListener('click', function () {
+    if (!$('confirmModal').classList.contains('open')) closeForm();
+  });
+
+  $('regionTree').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches('input[data-path]')) {
+      if (t.checked) checkedRegions.add(t.getAttribute('data-path'));
+      else checkedRegions.delete(t.getAttribute('data-path'));
+    } else if (t.matches('input[data-city]')) {
+      var parts = t.getAttribute('data-city').split('/');
+      setPaths(pathsForCity(parts[0], parts[1]), t.checked);
+    } else if (t.matches('input[data-province]')) {
+      setPaths(pathsForProvince(t.getAttribute('data-province')), t.checked);
+    }
+    syncTree();
+  });
+  $('regionTree').addEventListener('click', function (e) {
+    var caret = e.target.closest('.tree-caret');
+    if (!caret) return;
+    var target = $(caret.getAttribute('data-toggle'));
+    if (!target) return;
+    target.classList.toggle('expanded');
+    caret.classList.toggle('expanded');
+  });
+  $('selectAllRegions').addEventListener('change', function (e) {
+    checkedRegions = new Set();
+    if (e.target.checked) checkedRegions = new Set(allLeafPaths());
+    syncTree();
+  });
+
+  $('submitFormBtn').addEventListener('click', function () {
+    clearErrors();
+    var name = $('formName').value.trim();
+    var desc = $('formDesc').value.trim();
+    var valid = true;
+    if (!name) { $('errName').classList.add('show'); valid = false; }
+    if (!desc) { $('errDesc').classList.add('show'); valid = false; }
+    if (checkedRegions.size === 0) { $('errRegion').classList.add('show'); valid = false; }
+    if (!valid) return;
+
+    var regions = Array.from(checkedRegions).map(function (path) {
+      var parts = path.split('/');
+      return R(parts[0], parts[1], parts[2]);
+    });
+    function performSave() {
+      if (editingId) {
+        var target = rows.find(function (r) { return r.id === editingId; });
+        if (target) {
+          target.name = name;
+          target.desc = desc;
+          target.regions = regions;
+        }
+        toast('编辑成功');
+      } else {
+        rows.unshift({
+          id: String(idCounter++).padStart(6, '0'),
+          name: name,
+          desc: desc,
+          regions: regions,
+          created: nowString()
+        });
+        toast('新增成功');
+      }
+      closeForm();
+      applyFilters();
+    }
+    if (editingId) {
+      openConfirm(
+        '温馨提示：当商家修改 A 组别的包含地区，A 组别绑定的全部任务都会同步发生修改；如果商家仅想要修改某个任务的绑定区域，应先新建 B 组别后进行切换。确认要保存本次修改吗？',
+        performSave,
+        '继续保存'
+      );
+    } else {
+      performSave();
+    }
+  });
+
+  /* ---------------- 表格操作 ---------------- */
+  function findRow(id) { return rows.find(function (r) { return r.id === id; }); }
+  $('tableBody').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    var row = findRow(btn.getAttribute('data-id'));
+    if (!row) return;
+    var action = btn.getAttribute('data-action');
+    if (action === 'edit') openForm('edit', row);
+    else if (action === 'copy') openForm('copy', row);
+    else if (action === 'history') openHistory(row);
+    else if (action === 'delete') openConfirm('确认删除区域组别「' + row.name + '」？删除后不可恢复。', function () {
+      rows = rows.filter(function (r) { return r.id !== row.id; });
+      selectedIds.delete(row.id);
+      applyFilters();
+      toast('删除成功');
+    });
+  });
+
+  function openHistory(row) {
+    $('historyTitle').textContent = '编辑记录 - ' + row.name;
+    $('historyContent').innerHTML =
+      '<div class="timeline-item"><div class="t-time">' + esc(row.created) + '</div><div class="t-body"><b>创建区域组别</b><p>操作人：yuanyihao；区域名：' + esc(row.name) + '；包含地区：' + esc(formatRegions(row.regions)) + '</p></div></div>' +
+      '<div class="timeline-item"><div class="t-time">' + esc(row.created) + '</div><div class="t-body"><b>更新区域描述</b><p>操作人：yuanyihao；区域描述：' + esc(row.desc) + '</p></div></div>';
+    $('historyMask').classList.add('open');
+    $('historyModal').classList.add('open');
+  }
+  function closeHistory() {
+    $('historyMask').classList.remove('open');
+    $('historyModal').classList.remove('open');
+  }
+  $('closeHistoryBtn').addEventListener('click', closeHistory);
+  $('closeHistoryFootBtn').addEventListener('click', closeHistory);
+  $('historyMask').addEventListener('click', closeHistory);
+
+  function openConfirm(text, callback, okText) {
+    $('confirmText').textContent = text;
+    $('confirmOkBtn').textContent = okText || '确定';
+    confirmCallback = callback;
+    $('confirmMask').classList.add('open');
+    $('confirmModal').classList.add('open');
+  }
+  function closeConfirm() {
+    $('confirmMask').classList.remove('open');
+    $('confirmModal').classList.remove('open');
+    confirmCallback = null;
+  }
+  $('confirmCancelBtn').addEventListener('click', closeConfirm);
+  $('confirmMask').addEventListener('click', closeConfirm);
+  $('confirmOkBtn').addEventListener('click', function () {
+    if (typeof confirmCallback === 'function') confirmCallback();
+    closeConfirm();
+  });
+
+  /* ---------------- 初始化 ---------------- */
+  buildTree();
+  renderCascader();
+  renderTable();
+})();
+</script>
+
+
+</body></html>
